@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-type="product">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malas | Fruit jams, crushes and syrups since 1958</title>
+<meta name="description" content="Malas makes fruit jams, crushes, syrups, squashes and bakery fillings from real fruit, since 1958.">
+<meta name="page-type" content="product">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#fff8ef">
+<meta property="og:title" content="Malas | Fruit jams, crushes and syrups since 1958">
+<meta property="og:description" content="Fruit jams, crushes, syrups and fillings made from real fruit, since 1958.">
+<meta property="og:image" content="img/jam-strawberry-cut.png">
+<link rel="icon" href="img/logo-cut.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..800,100,1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.css">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<!--
+  Malas redesign · direction B "Morning Table" + landonorris.com-style motion
+  kind: product · palette: cream #fff8ef / surface #f6eadb / Malas navy #191497 / jam #d61f3a / lid green #9bc53d
+  type: Fraunces Soft (display) + Hanken Grotesk (text)
+  motion: stock video hero (stand-in for an AI shot), cursor-tilt jar, Lenis smooth scroll, line + image reveals, pinned product track
+  (user's call: the taste skill forbids scroll-linked motion on a product site; kept on request)
+  range explorer: Apple DESIGN.md tile grammar in Morning Table colours
+-->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#home" aria-label="Malas home"><img src="img/logo-cut.png" alt="Malas, since 1958" width="150" height="46"></a>
+    <nav class="links" aria-label="Main">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="#trending">Shop products</a>
+      <a href="#recipes">Recipe book</a>
+      <a href="#welcome">About us</a>
+      <a href="#social">Blog</a>
+      <a href="#footer">Contact us</a>
+    </nav>
+    <div class="tools">
+      <button class="ico" aria-label="Search"><i class="i-search" aria-hidden="true"></i></button>
+      <button class="ico" aria-label="Account"><i class="i-person" aria-hidden="true"></i></button>
+      <button class="ico" aria-label="Wishlist"><i class="i-heart" aria-hidden="true"></i></button>
+      <button class="ico cart" aria-label="Cart, 0 items"><i class="i-bag" aria-hidden="true"></i><b id="cartCount" aria-hidden="true">0</b></button>
+      <button class="ico menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i class="i-list" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#home">Home</a><a href="#trending">Shop products</a><a href="#recipes">Recipe book</a><a href="#welcome">About us</a><a href="#social">Blog</a><a href="#footer">Contact us</a>
+  </div>
+</header>
+
+<aside class="dots" aria-label="Sections">
+  <a href="#home" class="on" aria-label="Home"></a>
+  <a href="#welcome" aria-label="Welcome"></a>
+  <a href="#range" aria-label="The Malas range"></a>
+  <a href="#trending" aria-label="What's trending"></a>
+  <a href="#recipes" aria-label="Recipe book"></a>
+  <a href="#social" aria-label="Get more with Malas"></a>
+</aside>
+
+<p class="sr-only" id="announce" aria-live="polite"></p>
+<main id="main">
+
+  <!-- 1 · HERO -->
+  <section class="hero" id="home">
+    <!-- stand-in loop from Mixkit stock (free licence); swap video/hero.* for the AI-generated shot later -->
+    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg" aria-hidden="true">
+      <source src="video/hero.webm" type="video/webm">
+      <source src="video/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <button class="ico vid-toggle" id="vidToggle" aria-label="Pause background video" aria-pressed="false"><i class="i-pause-fill" aria-hidden="true"></i></button>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow enter" style="--d:.05s">Malas · since 1958</p>
+        <h1 class="display" data-lines>
+          <span class="ln"><span>Real fruit jams,</span></span>
+          <span class="ln"><span>crushes and syrups</span></span>
+          <span class="ln"><span>for the <em>whole table</em></span></span>
+        </h1>
+        <p class="lead enter" style="--d:.55s">Jams, crushes, syrups, squashes and bakery fillings, made from fruit closest to the way nature intended.</p>
+        <div class="actions enter" style="--d:.7s">
+          <a class="btn" href="#trending">Shop products</a>
+          <a class="btn ghost" href="#welcome">Watch our story</a>
+        </div>
+      </div>
+      <div class="hero-jar" id="jarWrap">
+        <img id="jar" src="img/jam-strawberry-cut.png" alt="Malas Strawberry Jam, 500 g glass jar" width="600" height="600" fetchpriority="high">
+      </div>
+    </div>
+    <p class="scroll-hint enter" style="--d:1s">Scroll</p>
+  </section>
+
+  <!-- 2 · WELCOME -->
+  <section class="welcome" id="welcome">
+    <div class="wrap welcome-in">
+      <div>
+        <p class="eyebrow">Welcome to</p>
+        <h2 class="display xl" data-lines>
+          <span class="ln"><span>a fruitful</span></span>
+          <span class="ln"><span><em>journey</em></span></span>
+        </h2>
+      </div>
+      <div class="welcome-side">
+        <p class="body-lg reveal">We promise to leave your taste buds as gratified as our journey in building the country's most sought-after brand of processed fruit products, and to bring you fruit products closest to the quality nature intended.</p>
+        <button class="video" data-unmask data-video="BnRz74OFhE0" aria-label="Play the Malas story video">
+          <img src="img/video-poster.jpg" alt="" loading="lazy" width="1280" height="720">
+          <span class="play"><i class="i-play-fill" aria-hidden="true"></i></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2b · RANGE EXPLORER (Apple tile language from DESIGN.md, Morning Table colours) -->
+  <section class="range" id="range">
+    <div class="wrap range-head">
+
+      <h2 class="display" data-lines><span class="ln"><span>8 shelves of <em>fruit</em></span></span></h2>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <!-- 3 · WHAT'S TRENDING (pinned) -->
+  <section class="pin" id="trending">
+    <div class="pin-sticky">
+      <div class="wrap pin-head">
+        <div>
+          <h2 class="display" data-lines><span class="ln"><span>What's <em>trending</em></span></span></h2>
+          <p class="muted">Browse the latest launches and best-selling items.</p>
+        </div>
+        <div class="tabs" role="group" aria-label="Jump to product group">
+          <button type="button" aria-pressed="true" data-group="new">New launch</button>
+          <button type="button" aria-pressed="false" data-group="featured">Featured items</button>
+          <button type="button" aria-pressed="false" data-group="best">Best sellers</button>
+        </div>
+      </div>
+      <div class="track-wrap">
+        <div class="track" id="track"></div>
+      </div>
+      <div class="wrap"><div class="progress"><span id="progress"></span></div></div>
+    </div>
+  </section>
+
+  <!-- 4 · RECIPE BOOK -->
+  <section class="recipes" id="recipes">
+    <div class="wrap recipes-in">
+      <div class="recipes-copy">
+
+        <h2 class="display" data-lines>
+          <span class="ln"><span>Stimulate your</span></span>
+          <span class="ln"><span><em>taste buds</em></span></span>
+        </h2>
+        <p class="body-lg reveal">Try some of our product recipes. New ones are added regularly.</p>
+        <a class="btn reveal" href="#recipes">Open the recipe book</a>
+      </div>
+      <div class="recipe-grid">
+        <a class="recipe" href="#recipes"><figure data-unmask><img src="img/recipe-mule.jpg" alt="Strawberry Mule in a glass with fresh strawberries" loading="lazy" width="800" height="600"></figure><p class="date">Posted on <time datetime="2025-06-01">01 Jun 2025</time></p><h3>Strawberry Mule</h3></a>
+        <a class="recipe" href="#recipes"><figure data-unmask><img src="img/recipe-frappe.jpg" alt="Strawberry Frappe topped with cream" loading="lazy" width="800" height="600"></figure><p class="date">Posted on <time datetime="2025-06-01">01 Jun 2025</time></p><h3>Strawberry Frappe</h3></a>
+        <a class="recipe" href="#recipes"><figure data-unmask><img src="img/recipe-kiwi.jpg" alt="Kiwi Blast with kiwi slices" loading="lazy" width="800" height="600"></figure><p class="date">Posted on <time datetime="2022-07-30">30 Jul 2022</time></p><h3>Kiwi Blast</h3></a>
+        <a class="recipe" href="#recipes"><figure data-unmask><img src="img/recipe-berry.jpg" alt="Purple Berry Breeze two-layer mocktail" loading="lazy" width="800" height="600"></figure><p class="date">Posted on <time datetime="2024-03-25">25 Mar 2024</time></p><h3>Purple Berry Breeze</h3></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · GET MORE WITH MALAS -->
+  <section class="social" id="social">
+    <div class="wrap social-in">
+      <p class="eyebrow light">Explore. Share. Comment.</p>
+      <h2 class="display xl" data-lines><span class="ln"><span>Get more with <em>Malas</em></span></span></h2>
+      <div class="socials">
+        <a href="https://www.facebook.com/malasfruitproducts/" target="_blank" rel="noopener" aria-label="Malas on Facebook"><img src="img/icons/facebook.svg" alt="" width="24" height="24"></a>
+        <a href="https://www.instagram.com/malasfruitproducts/" target="_blank" rel="noopener" aria-label="Malas on Instagram"><img src="img/icons/instagram.svg" alt="" width="24" height="24"></a>
+        <a href="https://www.youtube.com/watch?v=T3o5X4nPpPQ" target="_blank" rel="noopener" aria-label="Malas on YouTube"><img src="img/icons/youtube.svg" alt="" width="24" height="24"></a>
+        <a href="https://www.linkedin.com/company/malas-fruit-products" target="_blank" rel="noopener" aria-label="Malas on LinkedIn"><img src="img/icons/linkedin.svg" alt="" width="24" height="24"></a>
+        <a href="https://www.pinterest.com/pin/879046421021253069/" target="_blank" rel="noopener" aria-label="Malas on Pinterest"><img src="img/icons/pinterest.svg" alt="" width="24" height="24"></a>
+      </div>
+      <a class="btn follow" href="https://www.instagram.com/malasfruitproducts/" target="_blank" rel="noopener">Follow Malas on Instagram</a>
+    </div>
+  </section>
+</main>
+
+<div class="offer" aria-label="Offers">
+  <div class="offer-track">
+    <span>Free shipping on orders above ₹799</span><span>COD available with applicable charges</span><span>Jams · Crushes · Syrups · Fillings</span>
+    <span>Free shipping on orders above ₹799</span><span>COD available with applicable charges</span><span>Jams · Crushes · Syrups · Fillings</span>
+  </div>
+</div>
+
+<footer class="footer" id="footer">
+  <div class="wrap footer-in">
+    <img src="img/logo-cut.png" alt="Malas" class="f-logo" width="150" height="46">
+    <nav aria-label="Footer">
+      <a href="#home">Home</a><a href="#recipes">Recipe book</a><a href="#welcome">Our journey</a><a href="#welcome">Our story</a><a href="#social">Blog</a><a href="#footer">Contact us</a>
+    </nav>
+    <nav aria-label="Account">
+      <a href="#footer">Register account</a><a href="#footer">Login to account</a><a href="#footer">My cart</a><a href="#footer">Support centre</a><a href="#footer">Terms &amp; policies</a>
+    </nav>
+    <div class="f-base">
+      <p>© Malas Fruit. All rights reserved.</p>
+      <img src="img/payments.png" alt="Visa, PayPal, Mastercard and more accepted" width="313" height="30">
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Malas story video" hidden>
+  <button class="ico close" aria-label="Close video"><i class="i-x-lg" aria-hidden="true"></i></button>
+  <div class="frame"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

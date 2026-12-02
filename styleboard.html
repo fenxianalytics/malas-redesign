@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malas redesign: pick a direction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..800,100,1&family=Hanken+Grotesk:wght@400;500;600&family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f2f0ec;color:#1b1b1b;font:15px/1.5 "Instrument Sans",system-ui,sans-serif;padding:40px 24px 80px}
+  .top{max-width:1400px;margin:0 auto 32px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+  .top h1{font:400 44px/1 "Instrument Serif",serif;letter-spacing:-.01em}
+  .top p{max-width:520px;color:#555}
+  .grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  @media (max-width:1100px){.grid{grid-template-columns:1fr}}
+  .card{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06),0 12px 40px -20px rgba(0,0,0,.25);display:flex;flex-direction:column}
+  .label{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:#fff;border-bottom:1px solid #eee}
+  .label b{font-size:22px;letter-spacing:0;text-transform:none}
+
+  /* mini hero */
+  .hero{position:relative;aspect-ratio:16/11;overflow:hidden;color:var(--ink);background:var(--bg)}
+  .hero nav{position:absolute;inset:0 0 auto 0;display:flex;align-items:center;gap:14px;padding:14px 18px;font-size:11px;z-index:4}
+  .hero nav img{height:22px}
+  .hero nav span{opacity:.85}
+  .hero nav .cart{margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--accent)}
+  .hero h2{position:absolute;left:18px;bottom:22px;z-index:4;max-width:58%}
+  .hero .cta{display:inline-block;margin-top:12px;padding:8px 14px;font:500 12px var(--sans);background:var(--btn);color:var(--btnInk);border-radius:var(--r)}
+  .jar{position:absolute;right:4%;bottom:-2%;width:42%;z-index:3;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+  .drip{position:absolute;inset:0;z-index:2}
+  .pour{animation:pour 2.4s ease-in-out infinite}
+  .blob{animation:fall 2.4s cubic-bezier(.55,0,.8,.4) infinite}
+  .blob:nth-of-type(2){animation-delay:.8s}.blob:nth-of-type(3){animation-delay:1.6s}
+  @keyframes fall{0%{transform:translateY(-40px)}100%{transform:translateY(240px)}}
+  @keyframes pour{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.25)}}
+  .pool{animation:wob 3s ease-in-out infinite;transform-origin:center}
+  @keyframes wob{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.12)}}
+  @media (prefers-reduced-motion:reduce){.pour,.blob,.pool{animation:none}}
+
+  .body{padding:20px 18px 22px;display:grid;gap:18px;flex:1}
+  .sw{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .sw div{height:46px;border-radius:8px;border:1px solid rgba(0,0,0,.08);display:flex;align-items:end;padding:4px 6px;font:500 9px/1 ui-monospace,monospace}
+  .type .d{font-size:34px;line-height:1.05}
+  .type .t{font-size:13px;color:#555;margin-top:6px}
+  .row{display:flex;gap:12px;align-items:center}
+  .prod{width:120px;flex:none;border-radius:14px;background:var(--surface);padding:8px;text-align:center;font:500 11px/1.3 var(--sans);color:var(--ink2)}
+  .prod img{width:100%;display:block}
+  .btns{display:grid;gap:8px}
+  .b1,.b2{padding:9px 14px;font:500 12px var(--sans);border-radius:var(--r);text-align:center}
+  .b1{background:var(--btn);color:var(--btnInk)}
+  .b2{border:1.5px solid currentColor;color:var(--ink2)}
+  .why{color:#444;font-size:14px}
+  .why li{margin-left:18px}
+  .tag{font-size:11px;color:#888}
+
+  /* A: Jam cellar */
+  .a{--bg:radial-gradient(120% 90% at 70% 100%,#5a0f1d 0%,#2a0710 55%,#1a040a 100%);--ink:#fbefe3;--accent:#e0283c;--btn:#fbefe3;--btnInk:#2a0710;--surface:#f6e7da;--ink2:#2a0710;--r:999px;--sans:"Instrument Sans",sans-serif}
+  .a h2{font:400 40px/.95 "Instrument Serif",serif}
+  .a h2 i{color:#ff8a8f}
+  .a .d{font-family:"Instrument Serif",serif}
+  /* B: Morning table */
+  .b{--bg:#fff8ef;--ink:#191497;--accent:#d61f3a;--btn:#d61f3a;--btnInk:#fff;--surface:#f6eadb;--ink2:#191497;--r:14px;--sans:"Hanken Grotesk",sans-serif}
+  .b h2{font:600 36px/.95 "Fraunces",serif;font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.02em}
+  .b .d{font-family:"Fraunces",serif;font-weight:600;font-variation-settings:"SOFT" 100,"WONK" 1}
+  .b .type .t,.b .why{font-family:"Hanken Grotesk",sans-serif}
+  /* C: 1958 label */
+  .c{--bg:#f4e9d4;--ink:#191497;--accent:#e8452c;--btn:#191497;--btnInk:#f4e9d4;--surface:#fff6e6;--ink2:#191497;--r:4px;--sans:"Archivo",sans-serif}
+  .c h2{font:900 40px/.86 "Archivo",sans-serif;font-stretch:68%;text-transform:uppercase;letter-spacing:-.01em}
+  .c h2 em{font-style:normal;color:#e8452c}
+  .c .d{font-family:"Archivo",sans-serif;font-weight:900;font-stretch:68%;text-transform:uppercase}
+  .c .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(25,20,151,.06) 46px 47px);z-index:1}
+  .stamp{position:absolute;left:18px;top:52px;z-index:4;border:1.5px solid #191497;border-radius:999px;padding:3px 10px;font:700 10px "Archivo",sans-serif;letter-spacing:.1em}
+</style>
+</head>
+<body>
+  <div class="top">
+    <h1>Malas redesign: three directions</h1>
+    <p>Same layout as malasfruit.com in every case. The drip here is a CSS preview only; the real hero will be the WebGL jam pour, in the colours of the direction you pick.</p>
+  </div>
+
+  <div class="grid">
+    <!-- A -->
+    <article class="card a">
+      <div class="label"><b>A · Jam Cellar</b><span>dark · glossy</span></div>
+      <div class="hero" style="background:var(--bg)">
+        <nav><img src="img/logo-cut.png" alt="Malas" style="background:#fbefe3;border-radius:6px;padding:3px 6px;height:26px"><span>Shop</span><span>Recipes</span><span>Our story</span><span class="cart"></span></nav>
+        <svg class="drip" viewBox="0 0 400 275" preserveAspectRatio="none" aria-hidden="true">
+          <defs><filter id="gA"><feGaussianBlur stdDeviation="6"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter>
+          <linearGradient id="jA" x1="0" x2="1"><stop offset="0" stop-color="#a0102a"/><stop offset=".45" stop-color="#ff4a5c"/><stop offset="1" stop-color="#8a0c22"/></linearGradient></defs>
+          <g filter="url(#gA)" fill="url(#jA)">
+            <rect class="pour" x="292" y="-10" width="14" height="190" rx="7" style="transform-origin:299px 0"/>
+            <circle class="blob" cx="299" cy="20" r="9"/><circle class="blob" cx="299" cy="20" r="7"/><circle class="blob" cx="299" cy="20" r="8"/>
+          </g>
+        </svg>
+        <img class="jar" src="img/jam-strawberry-cut.png" alt="">
+        <h2>Strawberry jam, <i>poured slow</i> since 1958<br><span class="cta">Shop jams</span></h2>
+      </div>
+      <div class="body">
+        <div class="sw">
+          <div style="background:#2a0710;color:#fbefe3">#2A0710</div>
+          <div style="background:#5a0f1d;color:#fbefe3">#5A0F1D</div>
+          <div style="background:#e0283c;color:#fff">#E0283C</div>
+          <div style="background:#fbefe3">#FBEFE3</div>
+          <div style="background:#191497;color:#fff">#191497</div>
+        </div>
+        <div class="type"><div class="d">Instrument Serif</div><div class="t">with Instrument Sans for text: calm, refined, editorial (the taste skill's first pick)</div></div>
+        <div class="row">
+          <div class="prod"><img src="img/jam-mixedberry-cut.png" alt="">Mixed Berry Jam<br>₹ 165</div>
+          <div class="btns" style="flex:1"><span class="b1">Add to cart</span><span class="b2">See recipes</span></div>
+        </div>
+        <ul class="why"><li>Deep jam-coloured hero, cream below: like looking into the jar.</li><li>The glossy WebGL pour looks best on dark.</li><li>Premium and gift-friendly; the furthest from the current site.</li></ul>
+      </div>
+    </article>
+
+    <!-- B -->
+    <article class="card b">
+      <div class="label"><b>B · Morning Table</b><span>light · warm</span></div>
+      <div class="hero">
+        <nav><img src="img/logo.png" alt="Malas"><span>Shop</span><span>Recipes</span><span>Our story</span><span class="cart"></span></nav>
+        <svg class="drip" viewBox="0 0 400 275" preserveAspectRatio="none" aria-hidden="true">
+          <defs><filter id="gB"><feGaussianBlur stdDeviation="6"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter>
+          <linearGradient id="jB" x1="0" x2="1"><stop offset="0" stop-color="#b3122c"/><stop offset=".45" stop-color="#ff5a6a"/><stop offset="1" stop-color="#c4162f"/></linearGradient></defs>
+          <g filter="url(#gB)" fill="url(#jB)">
+            <rect class="pour" x="292" y="-10" width="14" height="190" rx="7" style="transform-origin:299px 0"/>
+            <circle class="blob" cx="299" cy="20" r="9"/><circle class="blob" cx="299" cy="20" r="7"/><circle class="blob" cx="299" cy="20" r="8"/>
+          </g>
+          <ellipse class="pool" cx="300" cy="268" rx="120" ry="10" fill="#f0dcc4"/>
+        </svg>
+        <img class="jar" src="img/jam-strawberry-cut.png" alt="">
+        <h2>Real fruit jams, crushes and syrups for the whole table<br><span class="cta">Shop the range</span></h2>
+      </div>
+      <div class="body">
+        <div class="sw">
+          <div style="background:#fff8ef">#FFF8EF</div>
+          <div style="background:#f6eadb">#F6EADB</div>
+          <div style="background:#d61f3a;color:#fff">#D61F3A</div>
+          <div style="background:#191497;color:#fff">#191497</div>
+          <div style="background:#9bc53d">#9BC53D</div>
+        </div>
+        <div class="type"><div class="d">Fraunces Soft</div><div class="t">with Hanken Grotesk for text: friendly, round, a bit cheeky</div></div>
+        <div class="row">
+          <div class="prod"><img src="img/crush-tangy-cut.png" alt="">Tangy Twins Crush<br>₹ 200</div>
+          <div class="btns" style="flex:1"><span class="b1">Add to cart</span><span class="b2">See recipes</span></div>
+        </div>
+        <ul class="why"><li>Built on the dealt "navy on white" palette, which matches the Malas logo navy.</li><li>Breakfast-table warmth; the cut-out jars and bottles pop on cream.</li><li>Closest to Malas today, just much cleaner.</li></ul>
+      </div>
+    </article>
+
+    <!-- C -->
+    <article class="card c">
+      <div class="label"><b>C · 1958 Label</b><span>heritage · bold</span></div>
+      <div class="hero">
+        <nav><img src="img/logo.png" alt="Malas"><span>SHOP</span><span>RECIPES</span><span>OUR STORY</span><span class="cart"></span></nav>
+        <span class="stamp">FRUIT PRESERVES · SINCE 1958</span>
+        <svg class="drip" viewBox="0 0 400 275" preserveAspectRatio="none" aria-hidden="true">
+          <defs><filter id="gC"><feGaussianBlur stdDeviation="6"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></defs>
+          <g filter="url(#gC)" fill="#e8452c">
+            <rect x="-10" y="-10" width="420" height="22"/>
+            <rect class="pour" x="292" y="0" width="14" height="180" rx="7" style="transform-origin:299px 0"/>
+            <circle class="blob" cx="299" cy="20" r="9"/><circle class="blob" cx="299" cy="20" r="8"/>
+            <rect class="pour" x="60" y="0" width="10" height="34" rx="5" style="transform-origin:65px 0"/>
+            <rect class="pour" x="160" y="0" width="12" height="52" rx="6" style="transform-origin:166px 0;animation-delay:.6s"/>
+          </g>
+        </svg>
+        <img class="jar" src="img/jam-strawberry-cut.png" alt="">
+        <h2>Fruit, <em>jammed</em><br>the Malas way<br><span class="cta" style="text-transform:none;font-weight:600">Shop jams</span></h2>
+      </div>
+      <div class="body">
+        <div class="sw">
+          <div style="background:#f4e9d4">#F4E9D4</div>
+          <div style="background:#fff6e6">#FFF6E6</div>
+          <div style="background:#e8452c;color:#fff">#E8452C</div>
+          <div style="background:#191497;color:#fff">#191497</div>
+          <div style="background:#1b1b1b;color:#fff">#1B1B1B</div>
+        </div>
+        <div class="type"><div class="d">Archivo Condensed</div><div class="t">one family, black condensed caps for headlines and a regular weight for text: loud, retro</div></div>
+        <div class="row">
+          <div class="prod"><img src="img/jam-mango-cut.png" alt="">Mango Jam<br>₹ 150</div>
+          <div class="btns" style="flex:1"><span class="b1">Add to cart</span><span class="b2">See recipes</span></div>
+        </div>
+        <ul class="why"><li>Reads like an old preserve label: paper, navy ink, tomato red.</li><li>Jam drips off the top edge of the screen, not just into the jar.</li><li>The most distinctive; big type does a lot of the work.</li></ul>
+      </div>
+    </article>
+  </div>
+</body>
+</html>

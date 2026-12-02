@@ -1,0 +1,11 @@
+# working files, not part of the site
+ref/
+shots/
+.taste-skill/
+.playwright-cli/
+video/src/
+video/*.jpg
+!video/hero-poster.jpg
+img/banners/
+img/story/
+__pycache__/
